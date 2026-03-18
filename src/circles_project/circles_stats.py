@@ -10,22 +10,23 @@ def euclid_distance(x1, y1, x2, y2): #vrátí Euklidovskou vzdálenost mezi dvě
 
 
 def has_intersection(circle_1, circle_2):   #vrátí slovník s informací o průniku
-    intersects={"intersects":True,"intersection":0}
-    x1, y1 = circle_1["center"]
-    r1 = circle_1["radius"]
-
-    x2, y2 = circle_2["center"]
-    r2 = circle_2["radius"]
-
+    x1=circle_1["x"]
+    y1 = circle_1["y"]
+    x2 = circle_2["x"]
+    y2 = circle_2["x"]
+    r1 = circle_1["r"]
+    r2 = circle_2["r"]
+    slovnik={"intersects":True,"intersection":0}
     d=euclid_distance(x1,y1,x2,y2)
     rs=radius_sum(r1,r2)
     if d<rs:
-        intersects["intersection"]=2
+        slovnik["intersection"]=2
     elif d>rs:
-        intersects["intersection"]=0
-        intersects["intersects"]=False
+        slovnik["intersection"]=0
+        slovnik["intersects"]=False
     elif math.isclose(d,rs):
-        intersects["intersection"]=1
+        slovnik["intersection"]=1
     else:
         print(f"Chyba v zadání kružnic.")
-    return intersects
+    return slovnik
+
